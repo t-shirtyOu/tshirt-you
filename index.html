@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Pricelist T-shirt yOu</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body {
+  background:#0f0f0f;
+  font-family:Arial, sans-serif;
+  color:#fff;
+  margin:0;
+  padding:20px;
+}
+.card {
+  max-width:420px;
+  margin:auto;
+  background:#1b1b1b;
+  padding:25px;
+  border-radius:18px;
+  box-shadow:0 0 30px rgba(218,165,32,0.35);
+}
+h1 {
+  text-align:center;
+  color:gold;
+  margin-bottom:5px;
+}
+.subtitle {
+  text-align:center;
+  font-size:13px;
+  color:#aaa;
+  margin-bottom:20px;
+}
+label {
+  font-size:14px;
+  margin-top:12px;
+  display:block;
+}
+select, input {
+  width:100%;
+  padding:12px;
+  margin-top:6px;
+  border-radius:10px;
+  border:none;
+  font-size:14px;
+}
+.price-box {
+  margin-top:18px;
+  background:#111;
+  padding:15px;
+  border-radius:12px;
+  text-align:center;
+}
+.price {
+  font-size:20px;
+  color:gold;
+  font-weight:bold;
+}
+.total {
+  font-size:16px;
+  margin-top:6px;
+}
+button {
+  margin-top:18px;
+  width:100%;
+  padding:14px;
+  background:gold;
+  border:none;
+  border-radius:12px;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+}
+.footer {
+  margin-top:12px;
+  font-size:11px;
+  text-align:center;
+  color:#888;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+<h1>T-shirt yOu</h1>
+<div class="subtitle">Premium Cotton Combed Pricelist</div>
+
+<label>Ketebalan Kaos</label>
+<select id="bahan" onchange="hitung()">
+  <option value="30s">Cotton 30s</option>
+  <option value="28s">Cotton 28s</option>
+  <option value="24s">Cotton 24s</option>
+  <option value="20s">Cotton 20s</option>
+</select>
+
+<label>Quantity Range</label>
+<select id="range" onchange="hitung()">
+  <option value="0">1 – 11 pcs</option>
+  <option value="1">12 – 21 pcs</option>
+  <option value="2">22 pcs ke atas</option>
+</select>
+
+<label>Ukuran Kaos</label>
+<select id="size" onchange="hitung()">
+  <option value="0">S – XL</option>
+  <option value="5000">XXL</option>
+  <option value="10000">XXXL</option>
+  <option value="15000">XXXXL</option>
+</select>
+
+<label>Jumlah Pesanan (pcs)</label>
+<input type="number" id="jumlah" value="1" min="1" onchange="hitung()">
+
+<div class="price-box">
+  <div class="price" id="harga">Rp 0 / pcs</div>
+  <div class="total" id="total">Total: Rp 0</div>
+</div>
+
+<button onclick="orderWA()">Order via WhatsApp</button>
+
+<div class="footer">
+Harga dapat berubah sesuai desain & custom
+</div>
+</div>
+
+<script>
+const harga = {
+  "30s":[65000,60000,55000],
+  "28s":[70000,65000,60000],
+  "24s":[80000,75000,70000],
+  "20s":[90000,85000,80000]
+};
+
+function hitung(){
+  let bahan=document.getElementById("bahan").value;
+  let range=document.getElementById("range").value;
+  let size=parseInt(document.getElementById("size").value);
+  let jumlah=parseInt(document.getElementById("jumlah").value);
+
+  let hargaPcs = harga[bahan][range] + size;
+  let total = hargaPcs * jumlah;
+
+  document.getElementById("harga").innerHTML =
+    "Rp " + hargaPcs.toLocaleString("id-ID") + " / pcs";
+  document.getElementById("total").innerHTML =
+    "Total: Rp " + total.toLocaleString("id-ID");
+}
+
+function orderWA(){
+  let bahan=document.getElementById("bahan").value;
+  let jumlah=document.getElementById("jumlah").value;
+  let pesan=`Halo T-shirt yOu, saya mau order kaos.
+Bahan: ${bahan}
+Jumlah: ${jumlah} pcs`;
+
+  window.location.href=
+  "https://wa.me/6281233772292?text="+encodeURIComponent(pesan);
+}
+
+hitung();
+</script>
+
+</body>
+</html>
